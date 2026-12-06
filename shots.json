@@ -1,0 +1,22 @@
+[
+  {
+    "name": "01-quay.jpg",
+    "url": "game/index.html?shot=1&crate=1&inv=brass_key,iron_wick",
+    "shows": "The Quay of Vellmoor: Wren at the crates, Amaranth the archivist, the cold beacon, three labelled hotspots, a dialogue line, both inventory objects."
+  },
+  {
+    "name": "02-archive.jpg",
+    "url": "game/index.html?shot=1&scene=archive&archive=1&inv=brass_key,iron_wick",
+    "shows": "The Sunken Archive: shelves, the ledger desk and the stairs to the quay, with Wren at the desk and the wick line in the dialogue."
+  },
+  {
+    "name": "03-beacon.jpg",
+    "url": "game/index.html?shot=1&crate=1&lit=1&inv=brass_key,iron_wick",
+    "shows": "The ending: the iron wick seated, the lantern lit, its beam across the water."
+  },
+  {
+    "name": "04-archive-end.jpg",
+    "url": "game/index.html?shot=1&scene=archive&archive=1&inv=brass_key,iron_wick",
+    "shows": "The archive after the wick is found: the red ledgers tilted aside, the oilcloth in hand."
+  }
+]

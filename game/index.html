@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lantern of Vellmoor — a point &amp; click tale</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #07090d;
+    color: #e8e2d2;
+    font-family: "Courier New", Courier, monospace;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #game-container {
+    position: relative;
+    width: 1280px;
+    height: 800px;
+    background: #07090d;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+  }
+  #gameCanvas {
+    display: block;
+    width: 1280px;
+    height: 650px;
+  }
+  #scene-name {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240, 232, 210, 0.75);
+    text-shadow: 0 2px 6px #000;
+    pointer-events: none;
+  }
+  #hint {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(220, 212, 190, 0.5);
+    text-align: right;
+    line-height: 1.6;
+    pointer-events: none;
+  }
+  #ui-layer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1280px;
+    height: 150px;
+    box-sizing: border-box;
+    display: flex;
+    background: linear-gradient(180deg, #131a22 0%, #0b1016 100%);
+    border-top: 3px solid #2c3a48;
+  }
+  #dialogue-box {
+    flex: 1;
+    padding: 22px 24px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: #efe6cd;
+    text-shadow: 0 1px 0 #000;
+  }
+  #dialogue-box::after {
+    content: "▌";
+    color: #d9b25e;
+    animation: blink 1s steps(1) infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  #inventory-strip {
+    width: 320px;
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    border-left: 3px solid #2c3a48;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .inv-slot {
+    width: 132px;
+    height: 118px;
+    box-sizing: border-box;
+    border: 2px solid #3d4d5c;
+    border-radius: 8px;
+    background: radial-gradient(circle at 50% 35%, #1e2937 0%, #121a23 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .inv-slot:hover {
+    border-color: #d9b25e;
+  }
+  .inv-slot.held {
+    border-color: #ffd980;
+    box-shadow: 0 0 0 2px rgba(255, 217, 128, 0.28), 0 0 22px rgba(255, 200, 90, 0.25) inset;
+    background: radial-gradient(circle at 50% 35%, #2b3a4b 0%, #172029 75%);
+  }
+  .inv-slot.held::after {
+    content: "in hand";
+    position: absolute;
+    margin-top: -104px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffd980;
+  }
+  .inv-slot {
+    position: relative;
+  }
+  .inv-item {
+    width: 64px;
+    height: 64px;
+  }
+  .inv-tag {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #cdbf9a;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="1280" height="650"></canvas>
+    <div id="scene-name">I. The Quay of Vellmoor</div>
+    <div id="hint">click to inspect<br>TAB switch scene<br>1-3 use hotspot</div>
+    <div id="ui-layer">
+      <div id="dialogue-box">The beacon of Vellmoor has been dark for eleven years.</div>
+      <div id="inventory-strip">
+        <div class="inv-slot" id="slot-0"></div>
+        <div class="inv-slot" id="slot-1"></div>
+      </div>
+    </div>
+  </div>
+  <script src="src/paint.js" defer></script>
+  <script src="src/game.js" defer></script>
+</body>
+</html>
